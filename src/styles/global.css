@@ -26,9 +26,40 @@ html {
     scrollbar-gutter: stable;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+@keyframes reading-progress-grow {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.reading-progress {
+    transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+    .reading-progress {
+        animation: reading-progress-grow linear both;
+        animation-timeline: scroll(root block);
     }
 }
 
