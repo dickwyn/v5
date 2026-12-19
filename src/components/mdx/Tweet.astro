@@ -2,22 +2,29 @@
 interface Props {
 	id: string;
 	className?: string;
-	theme?: 'light' | 'dark';
+	theme?: 'auto' | 'light' | 'dark';
 	lang?: string;
 	height?: number;
 }
 
-const { id, className = '', theme = 'light', lang = 'en', height = 600 } = Astro.props;
+const { id, className = '', theme = 'auto', lang = 'en', height = 600 } = Astro.props;
+const initialTheme = theme === 'dark' ? 'dark' : 'light';
+const buildTweetUrl = (resolvedTheme: 'light' | 'dark') =>
+	`https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(id)}&theme=${resolvedTheme}&dnt=true&lang=${encodeURIComponent(lang)}`;
 ---
 
 {
 	id ? (
-		<div class={className}>
+		<div class:list={['my-6', className]}>
 			<iframe
-				src={`https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(id)}&theme=${theme}&dnt=true&lang=${encodeURIComponent(lang)}`}
+				src={buildTweetUrl(initialTheme)}
+				data-tweet-auto-theme={theme === 'auto' ? 'true' : undefined}
+				data-tweet-light-src={theme === 'auto' ? buildTweetUrl('light') : undefined}
+				data-tweet-dark-src={theme === 'auto' ? buildTweetUrl('dark') : undefined}
 				title={`Tweet ${id}`}
 				loading="lazy"
-				style={`width: 100%; border: 0; height: ${height}px;`}
+				class="w-full rounded-lg border-0"
+				style={`height: ${height}px;`}
 				referrerpolicy="no-referrer-when-downgrade"
 			/>
 		</div>
@@ -25,3 +32,27 @@ const { id, className = '', theme = 'light', lang = 'en', height = 600 } = Astro
 		<p>No id provided</p>
 	)
 }
+
+<script>
+	const iframes = Array.from(
+		document.querySelectorAll<HTMLIFrameElement>('iframe[data-tweet-auto-theme="true"]')
+	);
+
+	if (iframes.length > 0) {
+		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+		const syncTweetTheme = (isDark: boolean) => {
+			for (const iframe of iframes) {
+				const targetSrc = isDark ? iframe.dataset.tweetDarkSrc : iframe.dataset.tweetLightSrc;
+				if (targetSrc && iframe.src !== targetSrc) {
+					iframe.src = targetSrc;
+				}
+			}
+		};
+
+		syncTweetTheme(mediaQuery.matches);
+		mediaQuery.addEventListener('change', (event) => {
+			syncTweetTheme(event.matches);
+		});
+	}
+</script>
