@@ -2,22 +2,26 @@
 interface Props {
 	id: string;
 	className?: string;
-	theme?: 'light' | 'dark';
+	theme?: 'auto' | 'light' | 'dark';
 	lang?: string;
 	height?: number;
 }
 
-const { id, className = '', theme = 'light', lang = 'en', height = 600 } = Astro.props;
+const { id, className = '', theme = 'auto', lang = 'en', height = 600 } = Astro.props;
+const initialTheme = theme === 'dark' ? 'dark' : 'light';
+const tweetUrl = `https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(id)}&theme=${initialTheme}&dnt=true&lang=${encodeURIComponent(lang)}`;
 ---
 
 {
 	id ? (
-		<div class={className}>
+		<div class:list={['my-6', className]}>
 			<iframe
-				src={`https://platform.twitter.com/embed/Tweet.html?id=${encodeURIComponent(id)}&theme=${theme}&dnt=true&lang=${encodeURIComponent(lang)}`}
+				src={tweetUrl}
+				data-tweet-auto-theme={theme === 'auto' ? '' : undefined}
 				title={`Tweet ${id}`}
 				loading="lazy"
-				style={`width: 100%; border: 0; height: ${height}px;`}
+				class="w-full rounded-lg border-0"
+				style={`height: ${height}px;`}
 				referrerpolicy="no-referrer-when-downgrade"
 			/>
 		</div>
@@ -25,3 +29,29 @@ const { id, className = '', theme = 'light', lang = 'en', height = 600 } = Astro
 		<p>No id provided</p>
 	)
 }
+
+<script>
+	const iframes = Array.from(
+		document.querySelectorAll<HTMLIFrameElement>('iframe[data-tweet-auto-theme]')
+	);
+
+	if (iframes.length > 0) {
+		const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+		const syncTweetTheme = (isDark: boolean) => {
+			const nextTheme = isDark ? 'dark' : 'light';
+			for (const iframe of iframes) {
+				const url = new URL(iframe.src);
+				if (url.searchParams.get('theme') !== nextTheme) {
+					url.searchParams.set('theme', nextTheme);
+					iframe.src = url.toString();
+				}
+			}
+		};
+
+		syncTweetTheme(mediaQuery.matches);
+		mediaQuery.addEventListener('change', (event) => {
+			syncTweetTheme(event.matches);
+		});
+	}
+</script>
