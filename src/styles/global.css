@@ -1,13 +1,13 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/fira-code';
-@import '@fontsource-variable/literata';
 
 @theme {
-    --font-sans: 'Inter Variable', sans-serif;
-    --font-mono: 'Fira Code Variable', monospace;
-    --font-serif: 'Literata Variable', serif;
     --color-brand: #d84c4c;
+}
+
+@theme inline {
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-fira-code);
+    --font-serif: var(--font-literata);
 }
 
 @media (prefers-color-scheme: dark) {
