@@ -1,44 +1,52 @@
 ---
 const navItems = ['blog', 'things'];
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
 ---
 
-<aside class="-ml-2 mb-8 text-lg">
+<header class="-ml-2 mb-8 text-lg">
 	<div class="lg:sticky lg:top-20">
 		<nav
 			class="relative flex flex-row items-center px-0 pb-0 md:overflow-auto md:relative"
 			id="nav"
+			aria-label="Primary"
 		>
 			<div class="flex flex-row space-x-0 pr-10">
 				<a
 					href="/"
+					aria-current={isHome ? 'page' : undefined}
 					class="m-1 flex items-center rounded-md px-2 py-1 transition-all duration-300 hover:bg-(--color-brand-hover) hover:shadow-sm"
 				>
-					<img
-						src="/images/brand/logo-light.svg"
-						alt="dickwyn's icon"
-						width="54.4"
-						height="12"
-						class="block dark:hidden"
-					/>
-					<img
-						src="/images/brand/logo-dark.svg"
-						alt="dickwyn's icon"
-						width="54.4"
-						height="12"
-						class="hidden dark:block"
-					/>
+					<picture>
+						<source
+							srcset="/images/brand/logo-dark.svg"
+							media="(prefers-color-scheme: dark)"
+						/>
+						<img
+							src="/images/brand/logo-light.svg"
+							alt="Dickwyn Yong"
+							width="54.4"
+							height="12"
+						/>
+					</picture>
 				</a>
 				{
-					navItems.map((navItem) => (
-						<a
-							href={`/${navItem}`}
-							class="transition-all flex align-middle relative py-1 px-2 m-1"
-						>
-							{navItem}
-						</a>
-					))
+					navItems.map((navItem) => {
+						const href = `/${navItem}`;
+						const isActive = pathname === href || pathname.startsWith(`${href}/`);
+
+						return (
+							<a
+								href={href}
+								aria-current={isActive ? 'page' : undefined}
+								class="relative m-1 flex px-2 py-1 align-middle transition-all aria-[current=page]:font-semibold aria-[current=page]:text-brand"
+							>
+								{navItem}
+							</a>
+						);
+					})
 				}
 			</div>
 		</nav>
 	</div>
-</aside>
+</header>
