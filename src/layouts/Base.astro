@@ -68,11 +68,19 @@ const canonicalUrl = new URL(Astro.url.pathname, baseUrl).href;
 		></script>
 	</head>
 	<body class="antialiased max-w-xl mx-4 mt-8 lg:mx-auto">
-		<main class="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-neutral-900 focus:no-underline! focus:shadow-md focus:outline-2 focus:outline-brand dark:focus:bg-neutral-900 dark:focus:text-neutral-100"
+		>
+			Skip to content
+		</a>
+		<div class="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
 			<Nav />
-			<slot />
+			<main id="main-content" tabindex="-1" class="focus:outline-none">
+				<slot />
+			</main>
 			<Footer />
-		</main>
+		</div>
 		<BuildInfo />
 	</body>
 </html>
