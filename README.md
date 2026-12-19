@@ -20,7 +20,7 @@ pnpm dev
 # lint
 # (type-aware by default)
 pnpm lint
-pnpm lint:type-check
+pnpm check
 
 # format
 pnpm fmt

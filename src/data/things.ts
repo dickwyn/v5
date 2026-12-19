@@ -1,4 +1,29 @@
-export const things = [
+interface ThingAttribute {
+    name: string;
+    url?: string;
+}
+
+interface ThingItem {
+    name: string;
+    url?: string;
+    attributeList?: ThingAttribute[];
+}
+
+interface ThingCategory {
+    name: string;
+    sort?: boolean;
+    list: ThingItem[];
+}
+
+interface ThingSection {
+    name: string;
+    description: string;
+    sort?: boolean;
+    itemList?: ThingItem[];
+    categoryList?: ThingCategory[];
+}
+
+export const things: ThingSection[] = [
     {
         name: 'every day carry',
         description: 'These are the things that I have with me if I am going outside.',

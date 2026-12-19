@@ -6,6 +6,7 @@
     "tabWidth": 4,
     "trailingComma": "es5",
     "printWidth": 100,
+    "ignorePatterns": ["src/content/**"],
     "experimentalSortPackageJson": {
         "sortScripts": true,
     },
