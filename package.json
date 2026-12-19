@@ -15,6 +15,7 @@
     "scripts": {
         "astro": "astro",
         "build": "astro build",
+        "check": "astro check",
         "dev": "astro dev",
         "fmt": "oxfmt .",
         "fmt:check": "oxfmt --check .",
@@ -45,6 +46,7 @@
         "tailwindcss": "^4.3.3"
     },
     "devDependencies": {
+        "@astrojs/check": "^0.9.12",
         "@commitlint/cli": "^21.2.2",
         "@commitlint/config-conventional": "^21.2.2",
         "jscpd": "^5.1.2",
@@ -53,6 +55,7 @@
         "oxfmt": "^0.66.0",
         "oxlint": "^1.81.0",
         "oxlint-tsgolint": "^7.0.2001",
+        "typescript": "^6.0.3",
         "vite-plugin-mkcert": "^2.1.0"
     },
     "engines": {

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+jobs:
+    verify:
+        runs-on: ubuntu-latest
+        if: "github.event_name != 'push' || !contains(github.event.head_commit.message, 'chore: bump version')"
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Enable corepack
+              run: corepack enable
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: 'pnpm'
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Sync Astro types
+              run: pnpm astro sync
+
+            - name: Check formatting
+              run: pnpm fmt:check
+
+            - name: Lint
+              run: pnpm lint
+
+            - name: Type-check Astro and TypeScript
+              run: pnpm check
+
+            - name: Check unused files and dependencies
+              run: pnpm knip
+
+            - name: Check code duplication
+              run: pnpm jscpd
+
+            - name: Build
+              run: pnpm build

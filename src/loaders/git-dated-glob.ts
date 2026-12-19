@@ -50,6 +50,19 @@ const getGitDates = (filePath: string, cwd: string) => {
     };
 };
 
+const isShallowRepository = (cwd: string): boolean => {
+    try {
+        return (
+            execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+                cwd,
+                encoding: 'utf8',
+            }).trim() === 'true'
+        );
+    } catch {
+        return false;
+    }
+};
+
 export const gitDatedGlob = (options: GlobOptions) => {
     const loader = glob(options);
 
@@ -61,6 +74,12 @@ export const gitDatedGlob = (options: GlobOptions) => {
             await loader.load(context);
 
             const rootPath = fileURLToPath(context.config.root);
+
+            if (isShallowRepository(rootPath)) {
+                context.logger.warn(
+                    'Shallow Git repository detected; blog post publish and updated dates may be inaccurate. Use full Git history (e.g. fetch-depth: 0) when building.'
+                );
+            }
 
             for (const [id, entry] of Array.from(context.store.entries())) {
                 if (entry.filePath === undefined) {

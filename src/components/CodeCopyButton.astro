@@ -50,7 +50,11 @@
 
 		pre.classList.add('code-block');
 
-		const button = template.content.cloneNode(true).firstElementChild as HTMLButtonElement;
+		const fragment = template.content.cloneNode(true) as DocumentFragment;
+		const button = fragment.firstElementChild as HTMLButtonElement | null;
+		if (!button) {
+			return;
+		}
 		pre.appendChild(button);
 
 		button.addEventListener('click', async () => {
