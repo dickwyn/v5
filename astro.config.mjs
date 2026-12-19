@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import AutoImport from 'astro-auto-import';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeSlug from 'rehype-slug';
 import mkcert from 'vite-plugin-mkcert';
@@ -18,6 +18,35 @@ export default defineConfig({
     redirects: {
         '/resume': '/dickwyn-resume.pdf',
     },
+    fonts: [
+        {
+            provider: fontProviders.fontsource(),
+            name: 'Inter',
+            cssVariable: '--font-inter',
+            weights: ['100 900'],
+            styles: ['normal'],
+            subsets: ['latin'],
+            fallbacks: ['sans-serif'],
+        },
+        {
+            provider: fontProviders.fontsource(),
+            name: 'Literata',
+            cssVariable: '--font-literata',
+            weights: ['200 900'],
+            styles: ['normal', 'italic'],
+            subsets: ['latin'],
+            fallbacks: ['serif'],
+        },
+        {
+            provider: fontProviders.fontsource(),
+            name: 'Fira Code',
+            cssVariable: '--font-fira-code',
+            weights: ['300 700'],
+            styles: ['normal'],
+            subsets: ['latin'],
+            fallbacks: ['monospace'],
+        },
+    ],
     integrations: [
         AutoImport({
             imports: [
