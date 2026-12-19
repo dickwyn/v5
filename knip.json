@@ -1,7 +1,7 @@
 {
     "$schema": "https://unpkg.com/knip@6/schema.json",
-    "entry": ["src/pages/**/*.{astro,ts}"],
-    "project": ["src/**/*.{astro,ts,tsx,mjs}"],
+    "entry": ["src/pages/**/*.{astro,ts}", "tests/**/*.mjs"],
+    "project": ["src/**/*.{astro,ts,tsx,mjs}", "tests/**/*.mjs"],
     "ignoreDependencies": [
         "@fontsource-variable/fira-code",
         "@fontsource-variable/inter",

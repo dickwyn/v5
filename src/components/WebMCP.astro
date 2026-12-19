@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).map(({ data }) => ({
+	title: data.title,
+	description: data.description ?? '',
+	date: data.date,
+	slug: data.slug,
+	tags: data.tags,
+}));
+const metadata = JSON.stringify(posts).replace(/</g, '\\u003c');
+---
+
+<script type="application/json" id="webmcp-posts" set:html={metadata} />
+
+<script>
+	const context = document.modelContext;
+	if (context) {
+		const registration = import('../scripts/webmcp')
+			.then(({ registerWebMCP }) => registerWebMCP(document, window.location.origin))
+			.catch((error: unknown) => {
+				console.error('Failed to register WebMCP tools.', error);
+			});
+		context.waitForToolsUntil?.(registration);
+	}
+</script>
