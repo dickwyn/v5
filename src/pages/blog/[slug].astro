@@ -38,7 +38,33 @@ const ogImage = post.data.image
 	? post.data.image.startsWith('http')
 		? post.data.image
 		: `${baseUrl}${post.data.image}`
-	: undefined;
+	: `${baseUrl}/og/blog/${post.data.slug}.png`;
+
+const articleUrl = `${baseUrl}/blog/${post.data.slug}`;
+const articleJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: post.data.title,
+	...(post.data.description ? { description: post.data.description } : {}),
+	image: ogImage,
+	datePublished: post.data.date,
+	...(post.data.updated ? { dateModified: post.data.updated } : {}),
+	...(post.data.tags.length > 0 ? { keywords: post.data.tags } : {}),
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': articleUrl,
+	},
+	author: {
+		'@type': 'Person',
+		name: 'Dickwyn Yong',
+		url: baseUrl,
+	},
+	publisher: {
+		'@type': 'Person',
+		name: 'Dickwyn Yong',
+		url: baseUrl,
+	},
+};
 
 const tocEntries = headings.filter((heading) => heading.depth <= 3);
 const minTocDepth = tocEntries.length > 0 ? Math.min(...tocEntries.map((entry) => entry.depth)) : 0;
@@ -49,7 +75,16 @@ const toc = tocEntries.map((entry) => ({
 const readTime = getReadingTime(post.body ?? '').text;
 ---
 
-<Base title={post.data.title} description={post.data.description} ogImage={ogImage}>
+<Base
+	title={post.data.title}
+	description={post.data.description}
+	ogImage={ogImage}
+	type="article"
+	publishedTime={post.data.date}
+	modifiedTime={post.data.updated}
+	tags={post.data.tags}
+	jsonLd={articleJsonLd}
+>
 	<div
 		id="reading-progress"
 		class="fixed top-0 left-0 z-50 h-0.5 w-0 bg-brand transition-[width] duration-150 ease-out"

@@ -8,13 +8,16 @@ export async function GET(context: { site: URL }) {
 
     return rss({
         title: "Dickwyn Yong's Blog",
-        description: 'My portfolio RSS feed',
+        description:
+            'Articles and thoughts by Dickwyn Yong on software engineering, technology, and life.',
         site: context.site,
+        customData: '<language>en-us</language>',
         items: posts.map((post) => ({
             title: post.data.title,
             pubDate: new Date(post.data.date),
             description: post.data.description ?? '',
             link: `/blog/${post.data.slug}/`,
+            ...(post.data.tags.length > 0 ? { categories: post.data.tags } : {}),
         })),
     });
 }

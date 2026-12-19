@@ -1,8 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Dickwyn Yong',
+	url: 'https://dickwyn.com',
+	jobTitle: 'Software Engineer',
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Microsoft',
+		url: 'https://microsoft.com',
+	},
+	alumniOf: {
+		'@type': 'CollegeOrUniversity',
+		name: 'Arizona State University',
+		url: 'https://www.asu.edu',
+	},
+	sameAs: [
+		'https://www.threads.com/@dickwyn',
+		'https://instagram.com/dickwyn',
+		'https://youtube.com/dickwyn',
+		'https://www.linkedin.com/in/dickwyn',
+		'https://github.com/dickwyn',
+	],
+};
 ---
 
-<Base>
+<Base jsonLd={personJsonLd}>
 	<section>
 		<h1 class="mb-5 text-3xl">
 			hi, i'm <b>dickwyn</b>
