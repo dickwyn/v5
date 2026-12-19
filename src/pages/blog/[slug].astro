@@ -52,7 +52,7 @@ const readTime = getReadingTime(post.body ?? '').text;
 <Base title={post.data.title} description={post.data.description} ogImage={ogImage}>
 	<div
 		id="reading-progress"
-		class="fixed top-0 left-0 z-50 h-0.5 w-0 bg-brand transition-[width] duration-150 ease-out"
+		class="reading-progress fixed top-0 left-0 z-50 h-0.5 w-full origin-left scale-x-0 bg-brand"
 		role="progressbar"
 		aria-hidden="true"
 	>
@@ -145,14 +145,15 @@ const readTime = getReadingTime(post.body ?? '').text;
 		const article = document.getElementById('post-article');
 		const progressBar = document.getElementById('reading-progress');
 		const backToTop = document.getElementById('back-to-top');
+		const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
 
 		const updateOnScroll = () => {
-			if (article && progressBar) {
+			if (!supportsScrollTimeline && article && progressBar) {
 				const articleTop = article.offsetTop;
 				const scrollable = Math.max(article.offsetHeight - window.innerHeight, 1);
 				const scrolled = Math.min(Math.max(window.scrollY - articleTop, 0), scrollable);
 
-				progressBar.style.width = `${(scrolled / scrollable) * 100}%`;
+				progressBar.style.transform = `scaleX(${scrolled / scrollable})`;
 			}
 
 			if (backToTop) {
